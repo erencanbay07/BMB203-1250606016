@@ -55,6 +55,22 @@ namespace BMB203_1250606016
 
             _kayitliOgrenciler.Add(ogrenci);
         }
+        public bool OgrenciKayitSil(string ogrenciNo)
+{
+    // 1. Kural Kontrolü: Kurs başlamış veya tamamlanmışsa kayıt silinemez.
+    if (Durum != KursDurumu.Planlandi)
+        throw new KursBasladiException(KursKodu);
+
+    // 2. Öğrenciyi Arama: Kayıtlı öğrenciler listesinde bu numaraya sahip kişiyi bulur.
+    var ogrenci = _kayitliOgrenciler.FirstOrDefault(o => o.OgrenciNo == ogrenciNo);
+    
+    // 3. Bulunamama Durumu: Böyle bir öğrenci kursta kayıtlı değilse hata fırlatmaz, sadece 'false' döner.
+    if (ogrenci == null)
+        return false;
+
+    // 4. Silme İşlemi: Öğrenciyi listeden çıkarır ve işlem başarılı olduğu için 'true' döner.
+    return _kayitliOgrenciler.Remove(ogrenci);
+}
 
         public void KursuBaslat()
         {
